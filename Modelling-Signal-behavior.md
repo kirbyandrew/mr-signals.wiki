@@ -8,3 +8,8 @@ Red : Stop - protected block is occupied
 , Yellow and Green
 
 [Signal 1]------->(Block 1)------->[Signal 2]------->(Block 2)------->[....]
+
+A table representing the aspect of each signal based on the occupancy status of the protected block and the aspect of the protected head looks like this
+
+| Block occupied | Protected head aspect | Resultant Signal aspect |
+|      Yes       |         n/a           |            R            |
