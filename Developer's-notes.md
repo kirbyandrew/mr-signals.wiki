@@ -8,7 +8,12 @@ When working with an Arduino, every byte of SRAM is a valuable resource to be co
 - The F() macro is used where possible for debug strings to store the strings in Flash (program space) 
 - Bitfields are used when multiple boolean (or simple) fields are required in a single class
 - `std::vector` is used extensively throughout the implementation for the convenience offered by the C++ containers library; both `push_back()` for adding to the list and the simplified iteration logic.  However in the C++ Arduino library used when a vector is resized the memory previously used is not actually freed back to the heap.  That is, if a std::vector starts with size 1, and three elements are pushed onto it, the memory consumed is equivalent to 6 elements: The size of 1 is not freed when re-allocated to 2, and the same again when re-allocated to 3.  
--- To address this an argument is added to the class holding the container that dimensions the `std::vector` (using `std::vector.reserve()`, and another function is provided to check how large the vector is (in the Arduino `init()` function) to ensure that an inefficient re-allocation has not occurred (see code examples).  In this case the loss of the memory allocated to the initial single element when `reserve()` is called is deemed an acceptable compromise for the improved coding simplicity.
+
+For cases where the `push_back()` is called repeatedly an argument is added to the class holding the container that dimensions the `std::vector` (using `std::vector.reserve()`, and another function is provided to check how large the vector is (normally called in the Arduino `init()` function) to ensure that an inefficient re-allocation has not occurred (see code examples).  
+
+For cases where all elements that will be added to the vector are known at the same time, an `std::initializer_list` is used to push all of the elements onto the vector at one time.
+
+In both cases the loss of the memory allocated to the initial single element when the vector is re-dimensioned is deemed an acceptable compromise for the improved coding simplicity.
 
 ## Object initialization
 Objects' constructors take all of the required arguments for the object to interact with the rest of the system correctly. There should be no need to call an init() or setup() function, or associate the object with a collection after initialization.  
