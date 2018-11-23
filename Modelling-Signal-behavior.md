@@ -12,4 +12,5 @@ Red : Stop - protected block is occupied
 A table representing the aspect of each signal based on the occupancy status of the protected block and the aspect of the protected head looks like this
 
 | Block occupied | Protected head aspect | Resultant Signal aspect |
+|----------------|-----------------------|-------------------------|
 |      Yes       |         n/a           |            R            |
