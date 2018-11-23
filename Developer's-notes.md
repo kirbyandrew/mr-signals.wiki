@@ -8,7 +8,7 @@ Base standard: https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGu
 ## Object initialization
 Objects' constructors take all of the required arguments for the object to interact with the rest of the system correctly. There should be no need to call an init() or setup() function, or associate the object with a collection after initialization.  
 
-The primary objective of this is to reduce or eliminate the possibility that an object can be used without being fully initialized or otherwise configured and thus not functioning correctly.  
+The primary objective of this is to eliminate the possibility that an object can be declared but left in an incomplete state and thus not functioning correctly.  
 
 An example is the `Logic_collection` instance, whose `loop()` method is expected to be the only call to ensure that all of the signal logic (classes that inherit from `Logic_interface`) are executed.  This is achieved through requiring a reference to a `Logic_collection` instance in the constructor to any class that inherits from Logic_interface.  Within each 'Logic_interface' constructor, the passed 'Logic_collection' 'attach()' method is called to 'attach' that 'Logic_interface' to the 'Logic_collection.
 This realizes the [Observer pattern](https://en.wikipedia.org/wiki/Observer_pattern), with the 'Logic_collection' as the subject which maintains a list of references to each 'Logic_interface'.  When the 'Logic_collection''s 'loop()' method is called, every observing 'Logic_interface''s is informed of this by their 'loop()' method (where the processing logic is realized) also being called.  
