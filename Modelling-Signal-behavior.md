@@ -26,3 +26,6 @@ A more complex example
 |      No        |        R<br>R           |          Y<br>**R**     |
 |      No        |        Y<br>R           |          G<br>**R**     |
 |      No        |        G<br>R           |          G<br>**R**     |
+|      No        |        R<br>Y           |          Y<br>G         |
+|      No        |        R<br>G           |          Y<br>G         |
+
