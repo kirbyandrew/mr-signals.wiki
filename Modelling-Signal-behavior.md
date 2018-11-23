@@ -14,3 +14,6 @@ A table representing the aspect of each signal based on the occupancy status of 
 | Block occupied | Protected head aspect | Resultant Signal aspect |
 |----------------|-----------------------|-------------------------|
 |      Yes       |         n/a           |            R            |
+|      No        |          R            |            Y            |
+|      No        |          Y            |            G            |
+|      No        |          G            |            G            |
